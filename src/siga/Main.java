@@ -1,10 +1,7 @@
 package siga;
 
 /**
- * Demonstra os dois problemas e, ao final, roda a VerificacaoRapida.
- *
- * Voce VAI precisar alterar a montagem abaixo quando resolver o Problema 1
- * - e so isso. O resto do arquivo pode ficar como esta.
+ * Demonstra o catalogo e o ciclo de vida do emprestimo.
  */
 public class Main {
 
@@ -12,11 +9,11 @@ public class Main {
         System.out.println("=== Sistema de Emprestimo da Biblioteca - Prova Pratica ===");
         System.out.println();
 
-        AcervoLegadoWS legado = new AcervoLegadoWS();
-        CatalogoExemplares catalogo = new CatalogoExemplares(legado);
-        RelatorioColecao relatorio = new RelatorioColecao(legado);
+        FonteExemplares fonte = new AcervoLegadoAdapter(new AcervoLegadoWS());
+        CatalogoExemplares catalogo = new CatalogoExemplares(fonte);
+        RelatorioColecao relatorio = new RelatorioColecao(fonte);
 
-        System.out.println("1) O mesmo dado, convertido em dois lugares");
+        System.out.println("1) Consulta ao acervo");
         System.out.println("   Disponiveis segundo o catalogo:");
         for (Exemplar item : catalogo.listarDisponiveis()) {
             System.out.println("     " + item);
@@ -24,7 +21,7 @@ public class Main {
         relatorio.imprimir();
 
         System.out.println();
-        System.out.println("2) O ciclo de vida em condicionais");
+        System.out.println("2) Ciclo de vida do emprestimo");
         Emprestimo registro = new Emprestimo(
                 new Leitor("Bruno Lima", "PROFESSOR"),
                 new Exemplar("TOM-2001", "Clean Code"));
